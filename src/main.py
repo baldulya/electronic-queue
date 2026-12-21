@@ -32,6 +32,17 @@ class ElectronicQueue:
         return len(self._queue)
 
 
+    def statistics(self):
+        """Получить статистику электронной очереди."""
+        issued = self._next_number - 1
+        waiting = self.count()
+        return {
+            "issued": issued,
+            "called": issued - waiting,
+            "waiting": waiting,
+        }
+
+
 def main():
     """Запустить консольный интерфейс."""
     queue = ElectronicQueue()
@@ -42,6 +53,7 @@ def main():
         print("2. Вызвать посетителя")
         print("3. Показать очередь")
         print("4. Количество ожидающих")
+        print("5. Статистика очереди")
         print("0. Выход")
 
         choice = input("Выберите действие: ").strip()
@@ -59,6 +71,11 @@ def main():
             print(", ".join(tickets) if tickets else "Очередь пуста.")
         elif choice == "4":
             print(f"Ожидают: {queue.count()}")
+        elif choice == "5":
+            stats = queue.statistics()
+            print(f"Выдано талонов: {stats['issued']}")
+            print(f"Вызвано посетителей: {stats['called']}")
+            print(f"Ожидают: {stats['waiting']}")
         elif choice == "0":
             print("Работа завершена.")
             break
